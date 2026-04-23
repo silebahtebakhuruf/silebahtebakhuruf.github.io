@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Permainan Tebak Huruf Awal</title>
+    <!-- Menggunakan Tailwind CSS untuk styling cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="bg-animated flex flex-col min-h-screen selection:bg-yellow-300">
+
+    <!-- ================= HALAMAN LOGIN ================= -->
+    <div id="login-screen" class="flex-1 flex items-center justify-center p-4 w-full z-50">
+        <div
+            class="bg-white w-full max-w-md rounded-[2.5rem] p-6 sm:p-8 flex flex-col items-center relative overflow-hidden cartoon-border">
+
+            <!-- Logo & Title -->
+            <div
+                class="w-24 h-24 rounded-full bg-yellow-300 flex items-center justify-center text-white text-6xl mb-4 relative z-10 transform transition hover:rotate-6 hover:scale-110 cartoon-border border-2">
+                🔤
+            </div>
+            <h1
+                class="text-4xl font-black text-pink-500 tracking-tight leading-none text-center mb-1 relative z-10 drop-shadow-[2px_2px_0_#374151]">
+                Tebak Huruf!</h1>
+            <span
+                class="text-[13px] text-blue-500 font-extrabold tracking-[0.2em] text-center mb-6 relative z-10 bg-blue-100 px-3 py-1 rounded-full border-2 border-blue-500">EDUKASI
+                ANAK</span>
+
+            <!-- Form Data Diri -->
+            <form id="login-form" class="w-full space-y-4 relative z-10">
+                <div>
+                    <label class="block text-sm font-extrabold text-gray-700 mb-1 pl-1">Nama Kamu Siapa?</label>
+                    <input type="text" id="player-name" required autocomplete="off"
+                        class="w-full p-3 sm:p-4 bg-gray-50 border-4 border-gray-200 rounded-2xl focus:border-blue-400 focus:bg-white outline-none transition-all font-bold text-gray-700 text-lg placeholder-gray-300"
+                        placeholder="Ketik namamu...">
+                </div>
+                <div>
+                    <label class="block text-sm font-extrabold text-gray-700 mb-1 pl-1">Nama Sekolah</label>
+                    <input type="text" id="player-school" required autocomplete="off"
+                        class="w-full p-3 sm:p-4 bg-gray-50 border-4 border-gray-200 rounded-2xl focus:border-pink-400 focus:bg-white outline-none transition-all font-bold text-gray-700 text-lg placeholder-gray-300"
+                        placeholder="Contoh: TK Bahagia">
+                </div>
+                <div>
+                    <label class="block text-sm font-extrabold text-gray-700 mb-1 pl-1">Kecamatan</label>
+                    <input type="text" id="player-district" required autocomplete="off"
+                        class="w-full p-3 sm:p-4 bg-gray-50 border-4 border-gray-200 rounded-2xl focus:border-green-400 focus:bg-white outline-none transition-all font-bold text-gray-700 text-lg placeholder-gray-300"
+                        placeholder="Kecamatanmu...">
+                </div>
+
+                <button type="submit"
+                    class="w-full mt-8 py-4 flex justify-center items-center gap-2 bg-green-400 hover:bg-green-500 text-white font-black rounded-2xl transition-all text-2xl cartoon-border cartoon-button shiny-element">
+                    MAIN SEKARANG 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN PERMAINAN ================= -->
+    <!-- Header Playful (Disembunyikan saat login) -->
+    <header id="game-header"
+        class="hidden w-full justify-between items-center px-4 sm:px-8 py-3 bg-white/80 backdrop-blur-lg border-b-4 border-gray-800 sticky top-0 z-50">
+        <!-- Logo & Title (Kiri) -->
+        <div class="flex items-center gap-3">
+            <div
+                class="w-12 h-12 rounded-full bg-yellow-400 flex items-center justify-center text-white text-2xl border-2 border-gray-800 shadow-[2px_2px_0_#374151]">
+                🔤
+            </div>
+            <div class="flex flex-col">
+                <h1
+                    class="text-xl sm:text-2xl font-black text-pink-500 drop-shadow-[1px_1px_0_#374151] m-0 leading-none">
+                    Tebak Huruf</h1>
+            </div>
+        </div>
+
+        <!-- Icon Buttons (Kanan) -->
+        <div class="flex gap-2">
+            <button onclick="openManual()"
+                class="flex items-center justify-center p-2 rounded-xl bg-blue-300 text-gray-900 border-2 border-gray-800 shadow-[2px_2px_0_#374151] hover:-translate-y-1 transition-transform shiny-element"
+                title="Buku Panduan">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-6 h-6">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+            </button>
+            <button onclick="openFeedback()"
+                class="flex items-center justify-center p-2 rounded-xl bg-pink-300 text-gray-900 border-2 border-gray-800 shadow-[2px_2px_0_#374151] hover:-translate-y-1 transition-transform shiny-element"
+                title="Saran dan Kritik">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-6 h-6">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </button>
+            <button
+                onclick="window.open('https://docs.google.com/spreadsheets/d/e/2PACX-1vRijoJulv46LcJBAhAtmDaqY9THkPbDAyKbgcftHOvxnSvgmngJd0SeRU9XVKmWyYzJhlcLccFxeZSn/pubhtml?widget=true&amp;headers=false', '_blank')"
+                class="flex items-center justify-center p-2 rounded-xl bg-green-300 text-gray-900 border-2 border-gray-800 shadow-[2px_2px_0_#374151] hover:-translate-y-1 transition-transform shiny-element"
+                title="Admin">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-6 h-6">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <circle cx="19" cy="11" r="2"></circle>
+                    <path d="M19 8v1"></path>
+                    <path d="M19 13v1"></path>
+                    <path d="M21.6 9.5l-.87.5"></path>
+                    <path d="M17.27 12l-.87.5"></path>
+                    <path d="M21.6 12.5l-.87-.5"></path>
+                    <path d="M17.27 10l-.87-.5"></path>
+                </svg>
+            </button>
+            <button onclick="openExitModal()"
+                class="flex items-center justify-center p-2 rounded-xl bg-red-400 text-white border-2 border-gray-800 shadow-[2px_2px_0_#374151] hover:-translate-y-1 transition-transform shiny-element"
+                title="Keluar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-6 h-6">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Area Permainan (Disembunyikan saat login) -->
+    <main id="game-main" class="hidden flex-1 flex-col justify-center items-center py-2 px-2 sm:px-4 lg:px-6 w-full">
+
+        <!-- BAR STATUS (Skor & Nyawa) Gaya Ceria -->
+        <div
+            class="w-full max-w-[1600px] mb-2 sm:mb-4 bg-yellow-300 rounded-2xl p-2 sm:p-3 flex justify-between items-center px-4 sm:px-6 cartoon-border">
+            <div class="text-gray-800 font-black text-lg sm:text-xl uppercase drop-shadow-[1px_1px_0_white]">Bintang:
+                <span id="score-display" class="text-2xl sm:text-3xl text-red-500 ml-1">0</span> ⭐
+            </div>
+            <div id="lives-display"
+                class="text-2xl sm:text-3xl tracking-widest drop-shadow-[2px_2px_0_#374151] transition-all duration-300">
+                ❤️❤️❤️❤️❤️</div>
+        </div>
+
+        <!-- CONTAINER UTAMA -->
+        <div class="w-full max-w-[1600px] mx-auto flex flex-col gap-4 sm:gap-6">
+
+            <!-- KOTAK BENDA (Area Target) -->
+            <div
+                class="w-full bg-blue-100 rounded-[2rem] p-2 flex flex-col items-center justify-center min-h-[220px] sm:min-h-[300px] relative overflow-hidden cartoon-border">
+
+                <!-- Wrapper untuk Slider -->
+                <div id="slider-container" class="absolute inset-0 w-full h-full flex items-center">
+                    <!-- Jalur (Track) -->
+                    <div id="carousel-track"
+                        class="absolute flex gap-4 sm:gap-8 items-center transition-transform duration-700 ease-in-out left-0"
+                        style="transform: translateX(0px);">
+                        <!-- Terisi Otomatis -->
+                    </div>
+                </div>
+
+                <!-- Pesan Berhasil & Game Over -->
+                <div id="end-message"
+                    class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm z-20 flex flex-col items-center justify-center rounded-[1.5rem]">
+                    <h2 id="end-title"
+                        class="text-5xl sm:text-6xl font-black text-yellow-400 drop-shadow-[3px_3px_0_#374151] mb-2 text-center leading-tight px-4 animate-bounce">
+                        HORE! 🎉</h2>
+                    <p
+                        class="text-gray-800 font-black text-xl sm:text-2xl mb-6 bg-yellow-100 px-6 py-2 rounded-full border-4 border-gray-800">
+                        Skor Kamu: <span id="final-score" class="text-red-500 text-3xl">100</span></p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 px-4 w-full sm:w-auto">
+                        <button onclick="downloadReport()"
+                            class="w-full sm:w-auto px-6 py-3 bg-blue-400 text-white font-black rounded-xl text-lg cartoon-border cartoon-button flex justify-center items-center gap-2 shiny-element">
+                            📄 Unduh Nilai
+                        </button>
+                        <button onclick="location.reload()"
+                            class="w-full sm:w-auto px-8 py-3 bg-green-400 text-white font-black rounded-xl text-lg cartoon-border cartoon-button flex justify-center items-center gap-2 shiny-element">
+                            🔄 Main Lagi
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- KOTAK PALET HURUF -->
+            <div id="color-palette-section"
+                class="w-full bg-white rounded-[2rem] p-3 sm:p-6 flex flex-col items-center justify-center cartoon-border relative overflow-hidden">
+                <h3
+                    class="bg-gray-800 text-white px-4 py-1 rounded-full font-black text-xs sm:text-base mb-4 text-center relative z-10 shadow-[2px_2px_0_#cbd5e1] border-2 border-white">
+                    TARIK HURUFNYA KE GAMBAR! 👇</h3>
+
+                <!-- Huruf Berjajar Rapi 13 Kolom (a-z) -->
+                <div id="alphabet-container" class="grid gap-1 sm:gap-2 w-full relative z-10 max-w-4xl mx-auto"
+                    style="grid-template-columns: repeat(13, minmax(0, 1fr));">
+                    <!-- Terisi Otomatis lewat script.js -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-yellow-400 text-center py-2 sm:py-3 mt-auto font-bold text-xs sm:text-sm">
+        Created By Fudak Winduko - SDN Ngadirejo 03 | &copy; 2026 TebakHurufAwal
+    </footer>
+
+    <!-- MODAL BUKU PANDUAN -->
+    <div id="manual-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 px-4">
+        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onclick="closeManual()"></div>
+        <div id="manual-content"
+            class="bg-white rounded-[2rem] p-6 sm:p-8 w-full max-w-md transform scale-95 transition-transform duration-300 relative z-10 cartoon-border">
+            <button onclick="closeManual()"
+                class="absolute -top-4 -right-4 w-10 h-10 bg-red-500 text-white font-black rounded-full border-4 border-gray-800 shadow-[2px_2px_0_#374151] flex items-center justify-center hover:bg-red-600">X</button>
+            <div class="text-center mb-6 mt-2">
+                <div
+                    class="w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center text-white text-3xl mx-auto border-4 border-gray-800 shadow-[4px_4px_0_#374151] mb-3">
+                    📖</div>
+                <h2 class="text-3xl font-black text-gray-800 tracking-tight">Cara Bermain</h2>
+            </div>
+            <div class="space-y-4 text-gray-700 font-bold text-sm sm:text-base">
+                <div class="flex items-start gap-3 bg-blue-50 p-3 rounded-xl border-2 border-blue-200">
+                    <div
+                        class="w-8 h-8 rounded-full bg-blue-400 text-white flex items-center justify-center shrink-0 border-2 border-gray-800">
+                        1</div>
+                    <p>Lihat gambar <b>benda</b> yang muncul di tengah.</p>
+                </div>
+                <div class="flex items-start gap-3 bg-yellow-50 p-3 rounded-xl border-2 border-yellow-200">
+                    <div
+                        class="w-8 h-8 rounded-full bg-yellow-400 text-gray-800 flex items-center justify-center shrink-0 border-2 border-gray-800">
+                        2</div>
+                    <p>Geser <b>huruf awal</b> yang tepat ke gambar tersebut.</p>
+                </div>
+                <div class="flex items-start gap-3 bg-red-50 p-3 rounded-xl border-2 border-red-200">
+                    <div
+                        class="w-8 h-8 rounded-full bg-red-400 text-white flex items-center justify-center shrink-0 border-2 border-gray-800">
+                        3</div>
+                    <p>Awas! Jika salah, hati (nyawa) akan berkurang 1.</p>
+                </div>
+                <div class="flex items-start gap-3 bg-green-50 p-3 rounded-xl border-2 border-green-200">
+                    <div
+                        class="w-8 h-8 rounded-full bg-green-400 text-white flex items-center justify-center shrink-0 border-2 border-gray-800">
+                        4</div>
+                    <p>Jawab benar untuk dapat +5 Bintang! ⭐</p>
+                </div>
+            </div>
+            <button onclick="closeManual()"
+                class="mt-8 w-full py-3 bg-purple-500 text-white text-xl font-black rounded-xl cartoon-border cartoon-button shiny-element">
+                OKE, MENGERTI! 👍
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL SARAN & KRITIK -->
+    <div id="feedback-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 px-4">
+        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onclick="closeFeedback()"></div>
+        <div id="feedback-content"
+            class="bg-white rounded-[2rem] p-6 sm:p-8 w-full max-w-md transform scale-95 transition-transform duration-300 relative z-10 cartoon-border">
+            <button onclick="closeFeedback()"
+                class="absolute -top-4 -right-4 w-10 h-10 bg-red-500 text-white font-black rounded-full border-4 border-gray-800 shadow-[2px_2px_0_#374151] flex items-center justify-center hover:bg-red-600">X</button>
+            <div class="text-center mb-4 mt-2">
+                <div
+                    class="w-16 h-16 bg-pink-400 rounded-full flex items-center justify-center text-white text-3xl mx-auto border-4 border-gray-800 shadow-[4px_4px_0_#374151] mb-3">
+                    💬</div>
+                <h2 class="text-3xl font-black text-gray-800 tracking-tight">Saran & Kritik</h2>
+            </div>
+            <div class="space-y-4">
+                <textarea id="feedback-text" rows="4"
+                    class="w-full p-4 bg-gray-50 border-4 border-gray-300 rounded-xl focus:border-pink-400 focus:bg-white outline-none transition-all resize-none text-gray-700 font-bold text-sm sm:text-base placeholder-gray-400"
+                    placeholder="Ketik pesanmu di sini..."></textarea>
+                <p id="feedback-error" class="text-red-500 text-sm font-black hidden px-1">Pesan tidak boleh kosong!</p>
+            </div>
+            <button onclick="sendToWhatsApp()"
+                class="mt-6 w-full py-3 sm:py-4 flex justify-center items-center gap-2 bg-[#25D366] text-white text-xl font-black rounded-xl cartoon-border cartoon-button shiny-element">
+                Kirim via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL KELUAR -->
+    <div id="exit-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 px-4">
+        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onclick="closeExitModal()"></div>
+        <div id="exit-content"
+            class="bg-white rounded-[2rem] p-6 sm:p-8 w-full max-w-sm transform scale-95 transition-transform duration-300 relative z-10 cartoon-border text-center">
+            <div
+                class="w-16 h-16 bg-red-400 rounded-full flex items-center justify-center text-white text-3xl mx-auto border-4 border-gray-800 shadow-[4px_4px_0_#374151] mb-4">
+                🚪</div>
+            <h2 class="text-3xl font-black text-gray-800 tracking-tight mb-2">Yakin Keluar?</h2>
+            <p class="text-sm sm:text-base text-gray-600 font-bold mb-6">Permainan akan diulang dari awal lho!</p>
+            <div class="flex gap-3 sm:gap-4">
+                <button onclick="closeExitModal()"
+                    class="flex-1 py-3 bg-gray-200 text-gray-800 font-black rounded-xl cartoon-border cartoon-button shiny-element">Tidak</button>
+                <button onclick="confirmExit()"
+                    class="flex-1 py-3 bg-red-500 text-white font-black rounded-xl cartoon-border cartoon-button shiny-element">Ya,
+                    Keluar</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
